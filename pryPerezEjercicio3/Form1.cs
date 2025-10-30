@@ -74,5 +74,94 @@ namespace pryPerezEjercicio3
             cmbMarca.SelectedIndex = -1; // Deselecciona el ComboBox
             cmbOrigen.SelectedIndex = -1;
         }
+
+        private void btnConsultar_Click(object sender, EventArgs e)
+        {
+            // --- 1. LIMPIEZA INICIAL ---
+            // Cada vez que el usuario presiona "Consultar", primero borramos la lista
+            // para que no se acumulen los resultados de búsquedas anteriores.
+            lstResultados.Items.Clear();
+
+            // --- 2. DECISIÓN: ¿QUÉ VAMOS A BUSCAR? ---
+            // Verificamos si el RadioButton 'optMarca' es el que está seleccionado.
+            if (optMarca.Checked == true)
+            {
+                // --- CASO A: CONSULTA POR MARCA ---
+
+                // 3a. Obtenemos la marca que el usuario eligió en el ComboBox de consulta
+                string marcaBuscada = cmbConsultaMarca.Text;
+
+                // 4a. Validación: Revisamos si el usuario se olvidó de elegir una marca
+                if (marcaBuscada == "")
+                {
+                    // Si no eligió nada, mostramos un error
+                    MessageBox.Show("Debe seleccionar una marca para consultar.");
+                    // 'return' es una palabra clave que DETIENE la ejecución de todo este método aquí mismo.
+                    // Si no pusiéramos 'return', el código seguiría e intentaría buscar con un valor vacío.
+                    return;
+                }
+
+                // 5a. Recorrido del Array: Empezamos a revisar nuestro "cajón" de repuestos
+                // IMPORTANTE: El 'for' va desde 'i = 0' hasta 'contadorRepuestos'.
+                // 'contadorRepuestos' nos dice cuántos repuestos REALES tenemos guardados.
+                // (No recorremos hasta 100, porque la mayoría de esos espacios estarán vacíos).
+                for (int i = 0; i < contadorRepuestos; i++)
+                {
+                    // 6a. Comparación: En cada vuelta, miramos el repuesto en la posición 'i'
+                    // y comparamos su propiedad '.Marca' con la 'marcaBuscada'.
+                    if (misRepuestos[i].Marca == marcaBuscada)
+                    {
+                        // 7a. Mostrar Resultado: ¡Las marcas coinciden!
+                        // Creamos un string (texto) formateado como pide el enunciado.
+                        // El '$' al inicio nos deja "interpolar" variables (meterlas dentro del texto con {llaves}).
+                        string linea = $"Descripción: {misRepuestos[i].Descripcion} - Precio: ${misRepuestos[i].Precio}";
+
+                        // Agregamos esa línea de texto al ListBox 'lstResultados'.
+                        lstResultados.Items.Add(linea);
+                    }
+                }
+            }
+            // 2b. Si 'optMarca' NO estaba chequeado, preguntamos si 'optOrigen' SÍ lo está.
+            else if (optOrigen.Checked == true)
+            {
+                // --- CASO B: CONSULTA POR ORIGEN ---
+                // (La lógica es idéntica a la de Marca, pero con las variables de Origen)
+
+                // 3b. Obtenemos el origen que el usuario eligió
+                string origenBuscado = cmbConsultaOrigen.Text;
+
+                // 4b. Validación: Revisamos si el ComboBox está vacío
+                if (origenBuscado == "")
+                {
+                    // Mostramos error y detenemos el método.
+                    MessageBox.Show("Debe seleccionar un origen para consultar.");
+                    return;
+                }
+
+                // 5b. Recorremos el mismo array de repuestos guardados.
+                for (int i = 0; i < contadorRepuestos; i++)
+                {
+                    // 6b. Comparación: Comparamos la propiedad '.Origen' del repuesto[i] con el 'origenBuscado'.
+                    if (misRepuestos[i].Origen == origenBuscado)
+                    {
+                        // 7b. Mostrar Resultado: Si coinciden, creamos el string formateado.
+                        string linea = $"Descripción: {misRepuestos[i].Descripcion} - Precio: ${misRepuestos[i].Precio}";
+
+                        // Agregamos la línea al ListBox.
+                        lstResultados.Items.Add(linea);
+                    }
+                }
+            }
+
+            // --- 8. VERIFICACIÓN FINAL (OPCIONAL PERO RECOMENDADO) ---
+            // Después de que el 'for' (de marca o de origen) haya terminado,
+            // nos fijamos si la lista 'lstResultados' tiene 0 ítems.
+            if (lstResultados.Items.Count == 0)
+            {
+                // Si tiene 0 ítems, significa que el 'for' recorrió todo y no encontró ninguna coincidencia.
+                // Agregamos un mensaje para que el usuario sepa que la búsqueda no arrojó nada.
+                lstResultados.Items.Add("No se encontraron repuestos con ese criterio.");
+            }
+        }
     }
 }
