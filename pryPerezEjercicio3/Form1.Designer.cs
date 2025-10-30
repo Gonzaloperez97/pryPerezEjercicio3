@@ -263,7 +263,7 @@
             Controls.Add(gb2);
             Controls.Add(gb1);
             Name = "Form1";
-            Text = "s";
+            Text = "Gestión de Repuestos";
             gb1.ResumeLayout(false);
             gb1.PerformLayout();
             gb2.ResumeLayout(false);
